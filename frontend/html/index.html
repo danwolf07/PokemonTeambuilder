@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Team Builder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>PokéBuilder <span>Pro</span></h1>
+        </div>
+        <nav>
+            <button onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('builder')">Creador de Equipos</button>
+            <button onclick="showSection('hallOfFame')">Salón de la Fama</button>
+            <button onclick="showSection('comparador')">Comparador de Equipos</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="active">
+            <h2>Mis Equipos</h2>
+            <div id="equipos-list" class="grid-container">
+                <!-- Se llenará con JS -->
+            </div>
+            <button class="btn-primary mt-20" onclick="showSection('builder')">+ Nuevo Equipo</button>
+        </section>
+
+        <!-- Builder Section -->
+        <section id="builder" class="hidden">
+            <h2>Creador de Equipos</h2>
+            <div class="builder-container">
+                <div class="team-info">
+                    <input type="text" id="nombre-equipo" placeholder="Nombre del Equipo" required>
+                    <input type="text" id="nombre-entrenador" placeholder="Nombre del Entrenador" required>
+                    <button class="btn-success" onclick="guardarEquipo()">Guardar Equipo</button>
+                </div>
+
+                <div class="pokemon-form" id="pokemon-form" style="display: none;">
+                    <h3>Añadir Pokémon</h3>
+                    <input type="hidden" id="equipo-actual-id">
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Especie:</label>
+                            <input type="text" id="poke-especie" list="pokemon-list" placeholder="Buscar Pokémon..." autocomplete="off">
+                            <datalist id="pokemon-list"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>Nivel:</label>
+                            <input type="number" id="poke-nivel" value="50" min="1" max="100">
+                        </div>
+                    </div>
+                    
+                    <div id="poke-tipos" style="margin-top: 5px; font-weight: bold;"></div>
+                    
+                    <div id="base-stats-container" class="base-stats-container hidden">
+                        <!-- Se llenará con JS -->
+                    </div>
+
+                    <div class="ev-sliders">
+                        <h4>Reparto de EVs (Máx 510)</h4>
+                        <div class="ev-counter">Total: <span id="ev-total">0</span>/510</div>
+                        
+                        <div class="slider-group">
+                            <label>HP: <span id="val-hp">0</span></label>
+                            <input type="range" id="ev-hp" class="ev-slider" min="0" max="252" value="0">
+                        </div>
+                        <div class="slider-group">
+                            <label>Ataque: <span id="val-ataque">0</span></label>
+                            <input type="range" id="ev-ataque" class="ev-slider" min="0" max="252" value="0">
+                        </div>
+                        <div class="slider-group">
+                            <label>Defensa: <span id="val-defensa">0</span></label>
+                            <input type="range" id="ev-defensa" class="ev-slider" min="0" max="252" value="0">
+                        </div>
+                        <div class="slider-group">
+                            <label>Atq Esp: <span id="val-atqesp">0</span></label>
+                            <input type="range" id="ev-atqesp" class="ev-slider" min="0" max="252" value="0">
+                        </div>
+                        <div class="slider-group">
+                            <label>Def Esp: <span id="val-defesp">0</span></label>
+                            <input type="range" id="ev-defesp" class="ev-slider" min="0" max="252" value="0">
+                        </div>
+                        <div class="slider-group">
+                            <label>Velocidad: <span id="val-velocidad">0</span></label>
+                            <input type="range" id="ev-velocidad" class="ev-slider" min="0" max="252" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Objeto:</label>
+                            <input type="text" id="poke-objeto" list="item-list" placeholder="Ej: Vidasfera" autocomplete="off">
+                            <div id="desc-objeto" style="font-size: 0.85em; color: var(--text-light); margin-top: 5px; min-height: 1.2em;"></div>
+                            <datalist id="item-list"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>Naturaleza:</label>
+                            <select id="poke-naturaleza">
+                                <option value="">Selecciona Naturaleza</option>
+                                <!-- Se llenará con JS -->
+                            </select>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label>Habilidad:</label>
+                            <select id="poke-habilidad" disabled>
+                                <option value="">Elige un Pokémon primero...</option>
+                            </select>
+                            <small id="habilidad-desc" style="display:block; color:var(--text-light); margin-top:5px;"></small>
+                        </div>
+                    </div>
+
+                    <h4>Movimientos</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <input type="text" id="poke-mov1" list="move-list" placeholder="Ataque 1" autocomplete="off">
+                            <small id="desc-mov1" style="display:block; color:var(--text-light); margin-top:5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="poke-mov2" list="move-list" placeholder="Ataque 2" autocomplete="off">
+                            <small id="desc-mov2" style="display:block; color:var(--text-light); margin-top:5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="poke-mov3" list="move-list" placeholder="Ataque 3" autocomplete="off">
+                            <small id="desc-mov3" style="display:block; color:var(--text-light); margin-top:5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="poke-mov4" list="move-list" placeholder="Ataque 4" autocomplete="off">
+                            <small id="desc-mov4" style="display:block; color:var(--text-light); margin-top:5px;"></small>
+                        </div>
+                        <datalist id="move-list"></datalist>
+                    </div>
+
+                    <button id="btn-añadir-pokemon" class="btn-primary mt-20" onclick="añadirPokemon()" disabled>Añadir al Equipo</button>
+                    <p id="error-msg" class="error-text"></p>
+                </div>
+
+                <div class="current-team-preview">
+                    <h3>Equipo Actual</h3>
+                    <div id="team-preview-list"></div>
+                    <button id="btn-ia-coach" class="btn-ai" style="display:none;" onclick="consultarCoachIA()">🤖 Analizar Equipo con IA</button>
+                    <div id="ia-response" class="ia-box hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hall of Fame Section -->
+        <section id="hallOfFame" class="hidden">
+            <h2>Salón de la Fama</h2>
+            <div class="podium-container" id="podium">
+                <!-- Se llenará con JS -->
+            </div>
+        </section>
+
+        <!-- Comparador Section -->
+        <section id="comparador" class="hidden">
+            <div class="header">
+                <h2>Comparador de Equipos (IA Heurística)</h2>
+                <p>Enfrenta a dos equipos para analizar sus fortalezas, debilidades y descubrir quién ganaría.</p>
+            </div>
+            
+            <div class="grid-2" style="margin-bottom: 20px;">
+                <div class="form-group">
+                    <label>Selecciona el Equipo A:</label>
+                    <select id="comp-equipo-a">
+                        <option value="">Cargando equipos...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Selecciona el Equipo B:</label>
+                    <select id="comp-equipo-b">
+                        <option value="">Cargando equipos...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="compararEquipos()" style="width: 100%;">Analizar Combate</button>
+
+            <div id="resultado-comparacion" style="margin-top: 20px; display: none;">
+                <div class="card" style="background: var(--bg-secondary); border-left: 4px solid var(--primary);">
+                    <h3 style="margin-bottom: 15px;">Informe de la Batalla</h3>
+                    <div id="comp-contenido" style="line-height: 1.6; color: var(--text-color);"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --success: #10b981;
+    --success-hover: #059669;
+    --danger: #ef4444;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --neon-glow: 0 0 10px rgba(59, 130, 246, 0.5);
+    --gold: #fbbf24;
+    --silver: #94a3b8;
+    --bronze: #b45309;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 1rem;
+}
+
+/* Header & Nav */
+header {
+    background-color: var(--card-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--primary);
+    box-shadow: var(--neon-glow);
+}
+
+.logo h1 {
+    margin: 0;
+    color: var(--text-main);
+}
+.logo span {
+    color: var(--primary);
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1rem;
+    margin-left: 1rem;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    transition: color 0.3s;
+}
+
+nav button:hover {
+    color: var(--primary);
+}
+
+/* Layout */
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Buttons */
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-success { background-color: var(--success); color: white; }
+.btn-success:hover { background-color: var(--success-hover); }
+.btn-ai { background: linear-gradient(45deg, #8b5cf6, #ec4899); color: white; width: 100%; margin-top: 1rem;}
+.btn-ai:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(236, 72, 153, 0.5); }
+
+.mt-20 { margin-top: 20px; }
+
+/* Forms */
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--text-muted);
+    border-radius: 4px;
+    color: var(--text-main);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 5px var(--primary);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Cards */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--neon-glow);
+}
+
+/* EVs Sliders */
+.ev-sliders {
+    background-color: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.ev-counter {
+    text-align: right;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.slider-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+}
+
+/* Base Stats Container */
+.base-stats-container {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.base-stats-container h4 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    text-align: center;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.stat-label {
+    width: 80px;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.stat-val {
+    width: 40px;
+    text-align: right;
+    margin-right: 15px;
+}
+
+.stat-bar-container {
+    flex-grow: 1;
+    background: rgba(0, 0, 0, 0.3);
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.stat-bar {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.nature-plus .stat-label {
+    color: #2ecc71;
+}
+.nature-plus .stat-val {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.nature-minus .stat-label {
+    color: #e74c3c;
+}
+.nature-minus .stat-val {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.slider-group label {
+    width: 120px;
+}
+
+.slider-group input[type="range"] {
+    flex-grow: 1;
+    accent-color: var(--primary);
+}
+
+.error-text {
+    color: var(--danger);
+    margin-top: 0.5rem;
+    font-weight: bold;
+}
+
+/* Top 10 Teams (Hall of Fame) */
+#hallOfFame {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.top-team-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.top-team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.top-team-header h3 {
+    margin: 0;
+    color: var(--gold);
+}
+
+.top-team-header .wins {
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.top-team-pokemons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.top-poke-card {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.top-poke-card strong {
+    color: var(--success);
+}
+
+.poke-details {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.poke-moves {
+    font-size: 0.85rem;
+    color: #93c5fd;
+    margin-top: 0.25rem;
+}
+
+/* Builder Layout */
+.builder-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.team-info {
+    grid-column: 1 / -1;
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.pokemon-form {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.current-team-preview {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.poke-tag {
+    background: rgba(255,255,255,0.1);
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.ia-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(139, 92, 246, 0.2);
+    border-left: 4px solid #8b5cf6;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .builder-container {
+        grid-template-columns: 1fr;
+    }
+    .podium-container {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+    }
+    .podium-item {
+        width: 100%;
+        order: 0 !important;
+        height: auto !important;
+        margin-bottom: 1rem;
+    }
+}

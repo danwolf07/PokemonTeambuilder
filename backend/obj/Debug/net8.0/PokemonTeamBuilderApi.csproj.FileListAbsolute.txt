@@ -1,0 +1,8 @@
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.csproj.AssemblyReference.cache
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.AssemblyInfoInputs.cache
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.AssemblyInfo.cs
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.csproj.CoreCompileInputs.cache
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\danie\Desktop\Sistemas\Ejercicio\PokemonTeamBuilder\backend\obj\Debug\net8.0\PokemonTeamBuilderApi.MvcApplicationPartsAssemblyInfo.cache

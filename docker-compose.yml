@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: db_pokemon
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: PokemonTeamBuilder
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: api_pokemon
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=PokemonTeamBuilder;User=root;Password=root;
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:8080"
+    depends_on:
+      - db
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend_pokemon
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: always
